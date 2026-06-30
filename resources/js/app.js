@@ -137,5 +137,13 @@ const app = new Vue({
         refresh() {
             Location.refresh();
         }
+    },
+    created(){
+        window.addEventListener('load', function() {
+            var body = document.querySelector('body');
+            if (body.scrollHeight <= window.innerHeight) {
+              body.classList.add('no-scroll');
+            }
+          });
     }
 });

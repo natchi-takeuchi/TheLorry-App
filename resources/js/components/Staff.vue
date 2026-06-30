@@ -137,7 +137,7 @@
                                 <select v-model="form.branch" class="form-control" aria-label="Default select example"
                                     :class="{ 'is-invalid': form.errors.has('branch') }">
                                     <option selected v-show="form.branch">{{ form.branch ? form.branch : "" }}</option>
-                                    <option v-for="branch in branches" :key="branch.id">{{ branch.branch }} {{ branch.city }},{{ branch.province }},{{ branch.country }}</option>
+                                    <option v-for="branch in branches" :key="branch.id">{{ branch.branch }}</option>
                                 </select>
                                 <div v-if="form.errors.has('branch')" v-html="form.errors.get('branch')"></div>
 

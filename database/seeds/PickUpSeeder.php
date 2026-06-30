@@ -10,7 +10,7 @@ class PickUpSeeder extends Seeder
 {
     public function run()
     {
-        for ($i = 1; $i <= 100; $i++) {
+        for ($i = 1; $i <= 5; $i++) {
             $user = User::where('type', 'Customer')->inRandomOrder()->first();
             $driver = User::where('type', 'Driver')->inRandomOrder()->first();
             $vehicle = Vehicle::inRandomOrder()->first();

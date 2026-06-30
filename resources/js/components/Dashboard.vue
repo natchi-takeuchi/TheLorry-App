@@ -107,28 +107,24 @@
                                                 <a class="dropdown-divider"></a>
                                                 <a href="#" class="dropdown-item">Separated link</a>
                                                 </div> -->
-                                        <li class="nav-item pointer" v-show="user.type=='Administrator'">
+                                        <!-- <li class="nav-item pointer" v-show="user.type == 'Administrator'">
                                             <a class="dropdown-toggle nav-link" data-toggle="dropdown">
-                                                    Management
+                                                Management
                                             </a>
                                             <ul class="dropdown-menu dropdown-menu-right">
-                                                <li class="nav-item">
-                                                    <a class="dropdown-item" href="#warehouse-chart" data-toggle="tab"><i
-                                                            class="fa-solid fa-circle-half-stroke fa-rotate-180"></i>
-                                                        Category</a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a class="dropdown-item" href="#brand-chart" data-toggle="tab"><i
-                                                            class="fa-solid fa-circle-half-stroke"></i> Brand</a>
-                                                </li>
+                                                <a class="dropdown-item" href="#warehouse-chart" data-toggle="tab"><i
+                                                        class="fa-solid fa-circle-half-stroke fa-rotate-180"></i>
+                                                    Category</a>
+                                                <a class="dropdown-item" href="#brand-chart" data-toggle="tab"><i
+                                                        class="fa-solid fa-circle-half-stroke"></i> Brand</a>
                                             </ul>
-                                        </li>
-                                        <li class="nav-item" v-show="user.type=='Merchant'">
+                                        </li> -->
+                                        <li class="nav-item" v-show="user.type == 'Merchant'">
                                             <a class="nav-link" href="#warehouse-chart" data-toggle="tab"><i
                                                     class="fa-solid fa-circle-half-stroke fa-rotate-180"></i>
                                                 Category</a>
                                         </li>
-                                        <li class="nav-item" v-show="profile.type=='Merchant'">
+                                        <li class="nav-item" v-show="profile.type == 'Merchant'">
                                             <a class="nav-link" href="#brand-chart" data-toggle="tab"><i
                                                     class="fa-solid fa-circle-half-stroke"></i> Brand</a>
                                         </li>
@@ -139,7 +135,7 @@
                                 <div class="tab-content p-0">
 
                                     <div class="chart tab-pane active" id="revenue-chart"
-                                        style="position: relative; height: 300px;" v-show="user.type=='Administrator'">
+                                        style="position: relative; height: 300px;" v-show="user.type == 'Administrator'">
                                         <canvas class="d-block" height="120" id="revenue-chart-canvas" ref="line"></canvas>
                                     </div>
                                     <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
@@ -149,8 +145,7 @@
                                         style="position: relative; height: 300px;">
                                         <canvas ref="donut" id="conversion-chart-canvas" height="325"></canvas>
                                     </div>
-                                    <div class="chart tab-pane" id="brand-chart"
-                                        style="position: relative; height: 300px;">
+                                    <div class="chart tab-pane" id="brand-chart" style="position: relative; height: 300px;">
                                         <canvas ref="brand" id="brand-chart-canvas" height="325"></canvas>
                                     </div>
                                     <div class="chart tab-pane" id="warehouse-chart"
@@ -384,21 +379,16 @@ export default {
                         borderColor: 'rgba(255, 99, 132, 1)',
                         data: data.map(data => data.dropOffCount)
                     }, {
-                        label: 'Pickup',
+                        label: 'Pick up',
                         backgroundColor: 'rgba(54, 162, 235, 0.2)',
                         borderColor: 'rgba(54, 162, 235, 1)',
                         data: data.map(data => data.pickupCount)
                     }]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    beginAtZero: false,
-                    plugins: {
-                        colors: {
-                            enabled: false
-                        }
-                    }
+                    // responsive: true,
+                    // maintainAspectRatio: true,
+                    // beginAtZero: false,
                 }
             });
         }

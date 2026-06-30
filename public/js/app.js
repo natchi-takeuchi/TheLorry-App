@@ -2295,7 +2295,7 @@ __webpack_require__.r(__webpack_exports__);
               return data.dropOffCount;
             })
           }, {
-            label: 'Pickup',
+            label: 'Pick up',
             backgroundColor: 'rgba(54, 162, 235, 0.2)',
             borderColor: 'rgba(54, 162, 235, 1)',
             data: data.map(function (data) {
@@ -2304,14 +2304,9 @@ __webpack_require__.r(__webpack_exports__);
           }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: true,
-          beginAtZero: false,
-          plugins: {
-            colors: {
-              enabled: false
-            }
-          }
+          // responsive: true,
+          // maintainAspectRatio: true,
+          // beginAtZero: false,
         }
       });
     }
@@ -2741,14 +2736,22 @@ __webpack_require__.r(__webpack_exports__);
             location.reload();
           }
         });
-      })["catch"](function () {
+      })["catch"](function (error) {
         _this.$Progress.fail();
+        var errorMessage = "You have yet to fill in all the required details";
+        if (error.response && error.response.data && error.response.data.errors) {
+          var errors = error.response.data.errors;
+          errorMessage = Object.values(errors).flat().map(function (msg) {
+            return msg.replace(/\b\w/g, function (c) {
+              return c.toUpperCase();
+            });
+          }).join('\n');
+        }
         sweetalert2__WEBPACK_IMPORTED_MODULE_2___default.a.fire({
           icon: "error",
           title: "Oops...",
-          text: "You have yet to fill in all the required details"
+          text: errorMessage
         });
-        $Progress.fail();
       });
     },
     updateProfile: function updateProfile(e) {
@@ -3407,7 +3410,7 @@ __webpack_require__.r(__webpack_exports__);
         var fileURL = window.URL.createObjectURL(new Blob([response.data]));
         var fileLink = document.createElement('a');
         fileLink.href = fileURL;
-        fileLink.setAttribute('download', 'Warehouse.xlsx');
+        fileLink.setAttribute('download', 'Warehouse.csv');
         document.body.appendChild(fileLink);
         fileLink.click();
       });
@@ -3976,6 +3979,10 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.form.btype))]), _vm._v(" "), _c("option", {
     attrs: {
+      value: "HQ"
+    }
+  }, [_vm._v("Head Quarters")]), _vm._v(" "), _c("option", {
+    attrs: {
       value: "Warehouse"
     }
   }, [_vm._v("Warehouse")]), _vm._v(" "), _c("option", {
@@ -4397,32 +4404,19 @@ var render = function render() {
     directives: [{
       name: "show",
       rawName: "v-show",
-      value: _vm.user.type == "Administrator",
-      expression: "user.type=='Administrator'"
-    }],
-    staticClass: "nav-item pointer"
-  }, [_c("a", {
-    staticClass: "dropdown-toggle nav-link",
-    attrs: {
-      "data-toggle": "dropdown"
-    }
-  }, [_vm._v("\n                                                Management\n                                        ")]), _vm._v(" "), _vm._m(7)]), _vm._v(" "), _c("li", {
-    directives: [{
-      name: "show",
-      rawName: "v-show",
       value: _vm.user.type == "Merchant",
-      expression: "user.type=='Merchant'"
+      expression: "user.type == 'Merchant'"
     }],
     staticClass: "nav-item"
-  }, [_vm._m(8)]), _vm._v(" "), _c("li", {
+  }, [_vm._m(7)]), _vm._v(" "), _c("li", {
     directives: [{
       name: "show",
       rawName: "v-show",
       value: _vm.profile.type == "Merchant",
-      expression: "profile.type=='Merchant'"
+      expression: "profile.type == 'Merchant'"
     }],
     staticClass: "nav-item"
-  }, [_vm._m(9)])])])]), _vm._v(" "), _c("div", {
+  }, [_vm._m(8)])])])]), _vm._v(" "), _c("div", {
     staticClass: "card-body"
   }, [_c("div", {
     staticClass: "tab-content p-0"
@@ -4431,7 +4425,7 @@ var render = function render() {
       name: "show",
       rawName: "v-show",
       value: _vm.user.type == "Administrator",
-      expression: "user.type=='Administrator'"
+      expression: "user.type == 'Administrator'"
     }],
     staticClass: "chart tab-pane active",
     staticStyle: {
@@ -4518,7 +4512,7 @@ var render = function render() {
     staticClass: "col"
   }, [_c("div", {
     staticClass: "info-box mb-3 bg-orange"
-  }, [_vm._m(10), _vm._v(" "), _c("div", {
+  }, [_vm._m(9), _vm._v(" "), _c("div", {
     staticClass: "info-box-content"
   }, [_c("span", {
     staticClass: "info-box-text text-white"
@@ -4542,7 +4536,7 @@ var render = function render() {
         return _vm.downloadCSV();
       }
     }
-  }, [_vm._m(11), _vm._v(" "), _c("div", {
+  }, [_vm._m(10), _vm._v(" "), _c("div", {
     staticClass: "info-box-content"
   }, [_c("span", {
     staticClass: "info-box-text"
@@ -4550,7 +4544,7 @@ var render = function render() {
     staticClass: "info-box-number"
   }, [_vm._v("RM " + _vm._s(_vm.count[4]))])])]), _vm._v(" "), _c("div", {
     staticClass: "info-box mb-3 bg-pink"
-  }, [_vm._m(12), _vm._v(" "), _c("div", {
+  }, [_vm._m(11), _vm._v(" "), _c("div", {
     staticClass: "info-box-content"
   }, [_c("span", {
     staticClass: "info-box-text"
@@ -4558,7 +4552,7 @@ var render = function render() {
     staticClass: "info-box-number"
   }, [_vm._v(_vm._s(_vm.count[5]))])])]), _vm._v(" "), _c("div", {
     staticClass: "info-box mb-3 bg-indigo"
-  }, [_vm._m(13), _vm._v(" "), _c("div", {
+  }, [_vm._m(12), _vm._v(" "), _c("div", {
     staticClass: "info-box-content"
   }, [_c("span", {
     staticClass: "info-box-text"
@@ -4630,32 +4624,6 @@ var staticRenderFns = [function () {
   }, [_c("i", {
     staticClass: "fa-solid fa-circle-half-stroke"
   }), _vm._v("\n                                            Conversion\n                                        ")]);
-}, function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("ul", {
-    staticClass: "dropdown-menu dropdown-menu-right"
-  }, [_c("li", {
-    staticClass: "nav-item"
-  }, [_c("a", {
-    staticClass: "dropdown-item",
-    attrs: {
-      href: "#warehouse-chart",
-      "data-toggle": "tab"
-    }
-  }, [_c("i", {
-    staticClass: "fa-solid fa-circle-half-stroke fa-rotate-180"
-  }), _vm._v("\n                                                    Category")])]), _vm._v(" "), _c("li", {
-    staticClass: "nav-item"
-  }, [_c("a", {
-    staticClass: "dropdown-item",
-    attrs: {
-      href: "#brand-chart",
-      "data-toggle": "tab"
-    }
-  }, [_c("i", {
-    staticClass: "fa-solid fa-circle-half-stroke"
-  }), _vm._v(" Brand")])])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -8127,7 +8095,7 @@ var render = function render() {
     staticClass: "fa-solid fa-envelope mr-2"
   }), _vm._v(_vm._s(_vm.user.email))])]), _vm._v(" "), _c("hr"), _vm._v(" "), _vm._m(10), _vm._v(" "), _c("p", {
     staticClass: "text-muted"
-  }, [_vm._v(_vm._s(_vm.user.address1) + ","), _c("br"), _vm._v(" " + _vm._s(_vm.user.address2) + ","), _c("br"), _vm._v(" " + _vm._s(_vm.user.postcode) + " " + _vm._s(this.form.city) + ","), _c("br"), _vm._v(" " + _vm._s(this.form.province) + ", " + _vm._s(this.form.country))])])])])])])])]);
+  }, [_vm._v(_vm._s(_vm.user.address1) + ", " + _vm._s(_vm.user.address2) + ","), _c("br"), _vm._v(" " + _vm._s(_vm.user.postcode) + " " + _vm._s(this.form.city) + ", " + _vm._s(this.form.province) + ", " + _vm._s(this.form.country))])])])])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -8689,7 +8657,7 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.form.branch ? _vm.form.branch : ""))]), _vm._v(" "), _vm._l(_vm.branches, function (branch) {
     return _c("option", {
       key: branch.id
-    }, [_vm._v(_vm._s(branch.branch) + " " + _vm._s(branch.city) + "," + _vm._s(branch.province) + "," + _vm._s(branch.country))]);
+    }, [_vm._v(_vm._s(branch.branch))]);
   })], 2), _vm._v(" "), _vm.form.errors.has("branch") ? _c("div", {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("branch"))
@@ -109660,6 +109628,14 @@ var app = new Vue({
     refresh: function refresh() {
       Location.refresh();
     }
+  },
+  created: function created() {
+    window.addEventListener('load', function () {
+      var body = document.querySelector('body');
+      if (body.scrollHeight <= window.innerHeight) {
+        body.classList.add('no-scroll');
+      }
+    });
   }
 });
 
@@ -110684,8 +110660,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\Users\ntxw3\Desktop\Multi-purpose\TheLorry\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\Users\ntxw3\Desktop\Multi-purpose\TheLorry\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\Users\Owner\Desktop\Logistics Management_TheLorry-vue\TheLorry\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\Users\Owner\Desktop\Logistics Management_TheLorry-vue\TheLorry\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

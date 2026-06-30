@@ -72,7 +72,8 @@
                                                     <input v-model="form.name" class="form-control" type="text"
                                                         name="name" placeholder="Name"
                                                         :class="{ 'is-invalid': form.errors.has('name') }" />
-                                                        <div v-if="form.errors.has('name')" v-html="form.errors.get('name')"></div>
+                                                    <div v-if="form.errors.has('name')"
+                                                        v-html="form.errors.get('name')"></div>
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -81,7 +82,8 @@
                                                     <input v-model="form.phone" class="form-control" type="number"
                                                         name="phone" placeholder="Phone No."
                                                         :class="{ 'is-invalid': form.errors.has('phone') }" />
-                                                        <div v-if="form.errors.has('phone')" v-html="form.errors.get('phone')"></div>
+                                                    <div v-if="form.errors.has('phone')"
+                                                        v-html="form.errors.get('phone')"></div>
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -90,7 +92,8 @@
                                                     <input v-model="form.email" class="form-control" type="email"
                                                         name="email" placeholder="Email"
                                                         :class="{ 'is-invalid': form.errors.has('email') }" />
-                                                        <div v-if="form.errors.has('email')" v-html="form.errors.get('email')"></div>
+                                                    <div v-if="form.errors.has('email')"
+                                                        v-html="form.errors.get('email')"></div>
                                                 </div>
                                             </div>
                                             <div class="form-group row">
@@ -153,9 +156,8 @@
                                                     <label for="Postcode" class="pt-2">Postcode</label>
                                                 </div>
                                                 <div class="col-lg-10 col-md-9">
-                                                    <input id="Postcode" v-model="form.postcode"
-                                                        class="form-control" type="number" name="postcode"
-                                                        placeholder="Postcode"
+                                                    <input id="Postcode" v-model="form.postcode" class="form-control"
+                                                        type="number" name="postcode" placeholder="Postcode"
                                                         :class="{ 'is-invalid': form.errors.has('postcode') }" />
                                                     <div v-if="form.errors.has('postcode')"
                                                         v-html="form.errors.get('postcode')">
@@ -167,9 +169,8 @@
                                                     <label for="city" class="pt-2">City</label>
                                                 </div>
                                                 <div class="col-lg-10 col-md-9">
-                                                    <input id="city" v-model="form.city"
-                                                        class="form-control" type="text" name="city"
-                                                        placeholder="City"
+                                                    <input id="city" v-model="form.city" class="form-control"
+                                                        type="text" name="city" placeholder="City"
                                                         :class="{ 'is-invalid': form.errors.has('city') }" />
                                                     <div v-if="form.errors.has('city')"
                                                         v-html="form.errors.get('city')">
@@ -181,9 +182,8 @@
                                                     <label for="Province" class="pt-2">Province</label>
                                                 </div>
                                                 <div class="col-lg-10 col-md-9">
-                                                    <input id="Province" v-model="form.province"
-                                                        class="form-control" type="text" name="province"
-                                                        placeholder="Province"
+                                                    <input id="Province" v-model="form.province" class="form-control"
+                                                        type="text" name="province" placeholder="Province"
                                                         :class="{ 'is-invalid': form.errors.has('province') }" />
                                                     <div v-if="form.errors.has('province')"
                                                         v-html="form.errors.get('province')">
@@ -195,9 +195,8 @@
                                                     <label for="country" class="pt-2">Country</label>
                                                 </div>
                                                 <div class="col-lg-10 col-md-9">
-                                                    <input id="country" v-model="form.country"
-                                                        class="form-control" type="text" name="country"
-                                                        placeholder="Country"
+                                                    <input id="country" v-model="form.country" class="form-control"
+                                                        type="text" name="country" placeholder="Country"
                                                         :class="{ 'is-invalid': form.errors.has('country') }" />
                                                     <div v-if="form.errors.has('country')"
                                                         v-html="form.errors.get('country')">
@@ -235,13 +234,20 @@
                             </div>
 
                             <div class="card-body">
-                                <strong><p><i class="fa-solid fa-user mr-2"></i>{{ user.name }}</p></strong>
-                                <strong><p><i class="fa-solid fa-phone mr-2"></i>{{ user.phone }}</p></strong>
-                                <strong><p><i class="fa-solid fa-envelope mr-2"></i>{{ user.email }}</p></strong>
+                                <strong>
+                                    <p><i class="fa-solid fa-user mr-2"></i>{{ user.name }}</p>
+                                </strong>
+                                <strong>
+                                    <p><i class="fa-solid fa-phone mr-2"></i>{{ user.phone }}</p>
+                                </strong>
+                                <strong>
+                                    <p><i class="fa-solid fa-envelope mr-2"></i>{{ user.email }}</p>
+                                </strong>
                                 <!-- <strong><p><i class="fa-solid fa-circle-info mr-2"></i>{{ user.bio }}</p></strong> -->
                                 <hr>
                                 <strong><i class="fas fa-map-marker-alt mr-1"></i> Location</strong>
-                                <p class="text-muted">{{ user.address1 }},<br> {{ user.address2 }},<br> {{ user.postcode }} {{ this.form.city }},<br> {{ this.form.province }}, {{ this.form.country }}</p>
+                                <p class="text-muted">{{ user.address1 }}, {{ user.address2 }},<br> {{ user.postcode
+                                    }} {{ this.form.city }}, {{ this.form.province }}, {{ this.form.country }}</p>
                             </div>
                         </div>
                     </div>
@@ -262,8 +268,8 @@ export default {
             penaltyCount: '',
             pickUpCount: '',
             dropOffCount: '',
-            user:{},
-            shop:{},
+            user: {},
+            shop: {},
             form: new Form({
                 id: "",
                 name: "",
@@ -307,13 +313,21 @@ export default {
                         location.reload();
                     }
                 })
-            }).catch(() => {
+            }).catch((error) => {
                 this.$Progress.fail();
+                let errorMessage = "You have yet to fill in all the required details";
+                if (error.response && error.response.data && error.response.data.errors) {
+                    const errors = error.response.data.errors;
+                    errorMessage = Object.values(errors)
+                        .flat()
+                        .map(msg => msg.replace(/\b\w/g, c => c.toUpperCase()))
+                        .join('\n');
+                }
                 Swal.fire({
                     icon: "error",
                     title: "Oops...",
-                    text: "You have yet to fill in all the required details",
-                }); $Progress.fail();
+                    text: errorMessage,
+                });
             });
         },
         updateProfile(e) {
@@ -335,13 +349,13 @@ export default {
                 });
             }
         },
-        RIC(){
+        RIC() {
             window.location.href = "receipt&Invoice"
         },
     },
     created() {
         Axios.get("api/profile").then(({ data }) => this.form.fill(data));
-        Axios.get("api/profile").then(({ data }) => this.user=data);
+        Axios.get("api/profile").then(({ data }) => this.user = data);
     }
 }
 </script>

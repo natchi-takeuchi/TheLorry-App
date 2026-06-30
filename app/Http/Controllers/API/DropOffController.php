@@ -79,7 +79,8 @@ class DropOffController extends Controller
             'length' => $request['length'],
             'width' => $request['width'],
             'weight' => $request['weight'],
-            'price' => $request['weight']*6
+            'price' => $request['weight']*6,
+            'status' => 'Unpaid'
         ]);
     }
 

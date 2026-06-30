@@ -189,238 +189,226 @@
                 </div>
             </section>
 
-            <div class="row d-flex justify-content-around" style="margin-left: 0; margin-right: 0">
-                <div class="col-md-12">
+            <div class="row d-flex justify-content-around mb-3" style="margin-left: 0; margin-right: 0">
+                <div class="col-md-10">
                     <div class="card">
-                        <div class="card-header p-2">
-                            <ul class="nav nav-pills">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#pickUp" data-toggle="tab">Pick Up</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link active" href="#dropOff" data-toggle="tab">Drop Off</a>
-                                </li>
-                            </ul>
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                Drop Off
+                            </h3>
+                            <div class="card-tools">
+                                <a href="DAXML" type="button" class="btn btn-tool bg-purple" toggle="tooltip"
+                                    title="Generate XML">
+                                    <i class="fa-solid fa-file-code text-white"></i>
+                                </a>
+                                <a href="dropCSV" type="button" class="btn btn-tool bg-green" toggle="tooltip"
+                                    title="Download CSV">
+                                    <i class="fa-solid fa-file-excel text-white"></i>
+                                </a>
+                            </div>
                         </div>
                         <div class="card-body">
-                            <div class="tab-content">
-                                <div class="active tab-pane" id="dropOff">
-                                    <div class="post">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">
-                                                    Drop Off
-                                                </h3>
-                                                <div class="card-tools">
-                                                    <a href="DAXML" type="button" class="btn btn-tool bg-purple"
-                                                        toggle="tooltip" title="Generate XML">
-                                                        <i class="fa-solid fa-file-code text-white"></i>
+                            <table class="table table-hover text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking Id</th>
+                                        <th>Date</th>
+                                        <th>Phone</th>
+                                        <th>Receiver</th>
+                                        <th>Destined Address</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($dropOffData as $dropOffs)
+                                        <tr data-widget="expandable-table" aria-expanded="false">
+                                            <td>
+                                                {{ $dropOffs->address1 ? 'PCu' : 'Drp' }}{{ date('mdy', strtotime($dropOffs->created_at)) }}{{ $dropOffs->id }}
+                                            </td>
+                                            <td>
+                                                {{ $dropOffs->date }}
+                                            </td>
+                                            @can(!'isCustomer')
+                                                <td>
+                                                    {{ $dropOffs->name }}
+                                                </td>
+                                            @endcan
+                                            <td>
+                                                {{ $dropOffs->phone }}
+                                            </td>
+                                            <td>
+                                                {{ $dropOffs->toname }}
+                                            </td>
+                                            <td toggle="tootip"
+                                                title="{{ $dropOffs->toaddress1 .
+                                                    ', ' .
+                                                    $dropOffs->toaddress2 .
+                                                    ', ' .
+                                                    $dropOffs->topostcode .
+                                                    ' ' .
+                                                    $dropOffs->tocity .
+                                                    ', ' .
+                                                    $dropOffs->toprovince .
+                                                    ', ' .
+                                                    $dropOffs->tocountry }}">
+                                                {{ Str::limit(
+                                                    $dropOffs->toaddress1 .
+                                                        ', ' .
+                                                        $dropOffs->toaddress2 .
+                                                        ', ' .
+                                                        $dropOffs->topostcode .
+                                                        ' ' .
+                                                        $dropOffs->tocity .
+                                                        ', ' .
+                                                        $dropOffs->toprovince .
+                                                        ', ' .
+                                                        $dropOffs->tocountry,
+                                                    30,
+                                                ) }}
+                                            </td>
+                                            <td>
+                                                {{ $dropOffs->status ? $dropOffs->status : 'Unpaid' }}
+                                            </td>
+                                            <td>
+                                                <a class="btn bg-purple" toggle="tooltip"
+                                                    title="Generate XML"
+                                                    href="dropXML/{{ $dropOffs->id }}">
+                                                    <i class="fa-solid fa-code text-white"></i>
+                                                </a>
+                                                @if ($dropOffs->status && $dropOffs->status != 'Unpaid')
+                                                    <a class="btn bg-orange" toggle="tooltip"
+                                                        title="Generate Invoice"
+                                                        href="invoiceDropOff/{{ $dropOffs->id }}">
+                                                        <i
+                                                            class="fa-solid fa-file-lines text-white"></i>
                                                     </a>
-                                                    <a href="dropCSV" type="button" class="btn btn-tool bg-green"
-                                                        toggle="tooltip" title="Download CSV">
-                                                        <i class="fa-solid fa-file-excel text-white"></i>
+                                                    <a class="btn bg-dark" toggle="tooltip"
+                                                        title="Generate Consignment Note"
+                                                        href="DropConsignment/{{ $dropOffs->id }}">
+                                                        <i
+                                                            class="fa-solid fa-file-invoice text-white"></i>
                                                     </a>
-                                                </div>
-                                            </div>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            {{-- {{ $dropOff->links() }} --}}
+                            {{-- {{ $dropOff->links('pagination::bootstrap-4', ['paginator' => $dropOff]) }} --}}
+                            {{ $dropOffData->appends(['dropOffPage' => $dropOffData->currentPage()])->links('pagination::bootstrap-4') }}
+                        </div>
 
-                                            <div class="card-body">
-                                                <table class="table table-hover text-nowrap">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Tracking Id</th>
-                                                            <th>Date</th>
-                                                            <th>Phone</th>
-                                                            <th>Receiver</th>
-                                                            <th>Destined Address</th>
-                                                            <th>Status</th>
-                                                            <th>Action</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($dropOff as $dropOff)
-                                                            <tr data-widget="expandable-table" aria-expanded="false">
-                                                                <td>
-                                                                    {{ $dropOff->address1 ? 'PCu' : 'Drp' }}{{ date('mdy', strtotime($dropOff->created_at)) }}{{ $dropOff->id }}
-                                                                </td>
-                                                                <td>
-                                                                    {{ $dropOff->date }}
-                                                                </td>
-                                                                @can(!'isCustomer')
-                                                                    <td>
-                                                                        {{ $dropOff->name }}
-                                                                    </td>
-                                                                @endcan
-                                                                <td>
-                                                                    {{ $dropOff->phone }}
-                                                                </td>
-                                                                <td>
-                                                                    {{ $dropOff->toname }}
-                                                                </td>
-                                                                <td toggle="tootip"
-                                                                    title="{{ $dropOff->toaddress1 .
-                                                                        ', ' .
-                                                                        $dropOff->toaddress2 .
-                                                                        ', ' .
-                                                                        $dropOff->topostcode .
-                                                                        ' ' .
-                                                                        $dropOff->tocity .
-                                                                        ', ' .
-                                                                        $dropOff->toprovince .
-                                                                        ', ' .
-                                                                        $dropOff->tocountry }}">
-                                                                    {{ Str::limit(
-                                                                        $dropOff->toaddress1 .
-                                                                            ', ' .
-                                                                            $dropOff->toaddress2 .
-                                                                            ', ' .
-                                                                            $dropOff->topostcode .
-                                                                            ' ' .
-                                                                            $dropOff->tocity .
-                                                                            ', ' .
-                                                                            $dropOff->toprovince .
-                                                                            ', ' .
-                                                                            $dropOff->tocountry,
-                                                                        30,
-                                                                    ) }}
-                                                                </td>
-                                                                <td>
-                                                                    {{ $dropOff->status ? $dropOff->status : 'Unpaid' }}
-                                                                </td>
-                                                                <td>
-                                                                    <a class="btn bg-purple" toggle="tooltip"
-                                                                        title="Generate XML"
-                                                                        href="dropXML/{{ $dropOff->id }}">
-                                                                        <i class="fa-solid fa-code text-white"></i>
-                                                                    </a>
-                                                                    @if ($dropOff->status && $dropOff->status != 'Unpaid')
-                                                                        <a class="btn bg-orange" toggle="tooltip"
-                                                                            title="Generate Invoice"
-                                                                            href="invoiceDropOff/{{ $dropOff->id }}">
-                                                                            <i
-                                                                                class="fa-solid fa-file-lines text-white"></i>
-                                                                        </a>
-                                                                        <a class="btn bg-dark" toggle="tooltip"
-                                                                        title="Generate Consignment Note"
-                                                                            href="DropConsignment/{{ $dropOff->id }}">
-                                                                            <i
-                                                                                class="fa-solid fa-file-invoice text-white"></i>
-                                                                        </a>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="tab-pane" id="pickUp">
-                                    <div class="post">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">Pick Up</h3>
-                                                <div class="card-tools">
-                                                    <a href="PAXML" type="button" class="btn btn-tool bg-purple"
-                                                        toggle="tooltip" title="Generate XML">
-                                                        <i class="fa-solid fa-file-code text-white"></i>
-                                                    </a>
-                                                    <a href="pickCSV" type="button" class="btn btn-tool bg-green"
-                                                        toggle="tooltip" title="Download CSV">
-                                                        <i class="fa-solid fa-file-excel text-white"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-
-                                            <div class="card-body">
-                                                <table class="table table-hover text-nowrap">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Tracking Id</th>
-                                                            <th>Date</th>
-                                                            <th>Sender</th>
-                                                            <th>Receiver</th>
-                                                            <th>Origin Address</th>
-                                                            <th>Destined Address</th>
-                                                            <th>Status</th>
-                                                            <th>Action</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($pickUp as $pickUp)
-                                                            <tr class="pointer">
-                                                                <td>{{ $pickUp->address1 ? 'PCu' : 'Drp' }}{{ date('mdy', strtotime($pickUp->created_at)) }}{{ $pickUp->id }}
-                                                                </td>
-                                                                <td>{{ $pickUp->date }}</td>
-                                                                <td>
-                                                                    {{ $pickUp->name }}
-                                                                </td>
-                                                                <td>
-                                                                    {{ $pickUp->toname }}
-                                                                </td>
-                                                                <td toggle="tootip"
-                                                                    title="{{ $pickUp->address1 .
-                                                                        ', ' .
-                                                                        $pickUp->address2 .
-                                                                        ', ' .
-                                                                        $pickUp->postcode .
-                                                                        ' ' .
-                                                                        $pickUp->city .
-                                                                        ', ' .
-                                                                        $pickUp->province .
-                                                                        ', ' .
-                                                                        $pickUp->country }}">
-                                                                    {{ Str::limit($pickUp->address1 . ', ' . $pickUp->address2 . ', ' . $pickUp->postcode . ', ' . $pickUp->city . ', ' . $pickUp->province . ', ' . $pickUp->country, 30) }}
-                                                                </td>
-                                                                <td toggle="tootip"
-                                                                    title="{{ $pickUp->toaddress1 .
-                                                                        ', ' .
-                                                                        $pickUp->toaddress2 .
-                                                                        ', ' .
-                                                                        $pickUp->topostcode .
-                                                                        ' ' .
-                                                                        $pickUp->tocity .
-                                                                        ', ' .
-                                                                        $pickUp->toprovince .
-                                                                        ', ' .
-                                                                        $pickUp->tocountry }}">
-
-                                                                    {{ Str::limit($pickUp->toaddress1 . ', ' . $pickUp->toaddress2 . ', ' . $pickUp->topostcode . ', ' . $pickUp->tocity . ', ' . $pickUp->toprovince . ', ' . $pickUp->tocountry, 30) }}
-                                                                </td>
-                                                                <td>
-                                                                    {{ $pickUp->status ? $pickUp->status : 'Unpaid' }}
-                                                                </td>
-                                                                <td>
-                                                                    <a class="btn bg-purple" toggle="tooltip"
-                                                                        title="Generate XML"
-                                                                        href="pickXML/{{ $pickUp->id }}">
-                                                                        <i class="fa-solid fa-code white"></i>
-                                                                    </a>
-                                                                    @if ($pickUp->status && $pickUp->status != 'Unpaid')
-                                                                        <a class="btn bg-orange" toggle="tooltip"
-                                                                            title="Generate Receipt"
-                                                                            href="invoicePickUP/{{ $pickUp->id }}">
-                                                                            <i
-                                                                                class="fa-solid fa-file-lines text-white"></i>
-                                                                        </a>
-                                                                        <a class="btn bg-dark" toggle="tooltip"
-                                                                        title="Generate Consignment Note"
-                                                                            href="PickConsignment/{{ $pickUp->id }}">
-                                                                            <i
-                                                                                class="fa-solid fa-file-invoice text-white"></i>
-                                                                        </a>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-around" style="margin-left: 0; margin-right: 0">
+                <div class="col-md-10">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Pick Up</h3>
+                            <div class="card-tools">
+                                <a href="PAXML" type="button" class="btn btn-tool bg-purple" toggle="tooltip"
+                                    title="Generate XML">
+                                    <i class="fa-solid fa-file-code text-white"></i>
+                                </a>
+                                <a href="pickCSV" type="button" class="btn btn-tool bg-green" toggle="tooltip"
+                                    title="Download CSV">
+                                    <i class="fa-solid fa-file-excel text-white"></i>
+                                </a>
                             </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-hover text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking Id</th>
+                                        <th>Date</th>
+                                        <th>Sender</th>
+                                        <th>Receiver</th>
+                                        <th>Origin Address</th>
+                                        <th>Destined Address</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($pickUPData as $pickUps)
+                                        <tr class="pointer">
+                                            <td>{{ $pickUps->address1 ? 'PCu' : 'Drp' }}{{ date('mdy', strtotime($pickUps->created_at)) }}{{ $pickUps->id }}
+                                            </td>
+                                            <td>{{ $pickUps->date }}</td>
+                                            <td>
+                                                {{ $pickUps->name }}
+                                            </td>
+                                            <td>
+                                                {{ $pickUps->toname }}
+                                            </td>
+                                            <td toggle="tootip"
+                                                title="{{ $pickUps->address1 .
+                                                    ', ' .
+                                                    $pickUps->address2 .
+                                                    ', ' .
+                                                    $pickUps->postcode .
+                                                    ' ' .
+                                                    $pickUps->city .
+                                                    ', ' .
+                                                    $pickUps->province .
+                                                    ', ' .
+                                                    $pickUps->country }}">
+                                                {{ Str::limit($pickUps->address1 . ', ' . $pickUps->address2 . ', ' . $pickUps->postcode . ', ' . $pickUps->city . ', ' . $pickUps->province . ', ' . $pickUps->country, 15) }}
+                                            </td>
+                                            <td toggle="tootip"
+                                                title="{{ $pickUps->toaddress1 .
+                                                    ', ' .
+                                                    $pickUps->toaddress2 .
+                                                    ', ' .
+                                                    $pickUps->topostcode .
+                                                    ' ' .
+                                                    $pickUps->tocity .
+                                                    ', ' .
+                                                    $pickUps->toprovince .
+                                                    ', ' .
+                                                    $pickUps->tocountry }}">
+
+                                                {{ Str::limit($pickUps->toaddress1 . ', ' . $pickUps->toaddress2 . ', ' . $pickUps->topostcode . ', ' . $pickUps->tocity . ', ' . $pickUps->toprovince . ', ' . $pickUps->tocountry, 15) }}
+                                            </td>
+                                            <td>
+                                                {{ $pickUps->status ? $pickUps->status : 'Unpaid' }}
+                                            </td>
+                                            <td>
+                                                <a class="btn bg-purple" toggle="tooltip"
+                                                    title="Generate XML"
+                                                    href="pickXML/{{ $pickUps->id }}">
+                                                    <i class="fa-solid fa-code white"></i>
+                                                </a>
+                                                @if ($pickUps->status && $pickUps->status != 'Unpaid')
+                                                    <a class="btn bg-orange" toggle="tooltip"
+                                                        title="Generate Receipt"
+                                                        href="invoicePickUP/{{ $pickUps->id }}">
+                                                        <i
+                                                            class="fa-solid fa-file-lines text-white"></i>
+                                                    </a>
+                                                    <a class="btn bg-dark" toggle="tooltip"
+                                                        title="Generate Consignment Note"
+                                                        href="PickConsignment/{{ $pickUps->id }}">
+                                                        <i
+                                                            class="fa-solid fa-file-invoice text-white"></i>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            {{-- {{ $pickUp->links() }} --}}
+                            {{-- {{ $pickUp->links('pagination::bootstrap-4', ['paginator' => $pickUp]) }} --}}
+                            {{ $pickUPData->appends(['pickUpPage' => $pickUPData->currentPage()])->links('pagination::bootstrap-4') }}
                         </div>
                     </div>
                 </div>

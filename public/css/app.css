@@ -53011,6 +53011,24 @@ a.text-muted:hover {
   border-color: #4b545c !important;
 }@charset "UTF-8";
 
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(136, 136, 136, 0.2196078431);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
 .blue {
   color: #0d6efd;
 }

@@ -20,8 +20,8 @@ class ExportDelivery implements FromCollection, WithHeadings, WithStyles
      */
     public function collection()
     {
-        $dropOff = Dropoff::all()->pluck('price')->toArray();
-        $pickUp = Pickup::all()->pluck('price')->toArray();
+        $dropOff = Dropoff::where('status', '!=', 'unpaid')->pluck('price')->toArray();
+        $pickUp = Pickup::where('status', '!=', 'unpaid')->pluck('price')->toArray();
         $trackingDrop = 'Drp' . date('mdy', strtotime(Dropoff::all()->pluck('created_at')));
         $trackingPick = 'PCu' . date('mdy', strtotime(Pickup::all()->pluck('created_at')));
         $dataDrop = Dropoff::all();
@@ -42,9 +42,10 @@ class ExportDelivery implements FromCollection, WithHeadings, WithStyles
                 $data[] = ['Pick Up', $trackingPick . ($key + 1), Pickup::where('id', $key + 1)->value('name'), Pickup::where('id', $key + 1)->value('phone'), '', Pickup::where('id', $key + 1)->value('address1') . ',' . Pickup::where('id', $key + 1)->value('address2') . ',' . Pickup::where('id', $key + 1)->value('postcode') . ',' . Pickup::where('id', $key + 1)->value('city') . ',' . Pickup::where('id', $key + 1)->value('province') . ',' . Pickup::where('id', $key + 1)->value('country'), Pickup::where('id', $key + 1)->value('toaddress1') . ',' . Pickup::where('id', $key + 1)->value('toaddress2') . ',' . Pickup::where('id', $key + 1)->value('topostcode') . ',' . Pickup::where('id', $key + 1)->value('tocity') . ',' . Pickup::where('id', $key + 1)->value('toprovince') . ',' . Pickup::where('id', $key + 1)->value('tocountry'), Pickup::where('id', $key + 1)->value('driverId') . '(' . Pickup::where('id', $key + 1)->value('vehicleId') . ')', Pickup::where('id', $key + 1)->value('created_at'), $value];
             }
         }
+        
 
         $data[] = ['', '', ''];
-        $data[] = ['', '', '', '', '', '', '', '', 'Total', array_sum($dropOff) + array_sum($pickUp)];
+        $data[] = ['', '', '', '', '', '', '', '', 'Total', number_format(array_sum($dropOff) + array_sum($pickUp), 2)];
 
         return collect($data);
     }

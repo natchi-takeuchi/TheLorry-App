@@ -13,9 +13,9 @@ class DropOffSeeder extends Seeder
 {
     public function run()
     {
-        for ($i = 1; $i <= 100; $i++) {
+        for ($i = 1; $i <= 10; $i++) {
             $user = User::where('type', 'Customer')->inRandomOrder()->first();
-            $driver = User::where('type', 'Driver')->inRandomOrder()->first();
+            $driver = User::inRandomOrder()->first();
             $branch = Branch::inRandomOrder()->first();
             $vehicle = Vehicle::inRandomOrder()->first();
             DropOff::create([
@@ -23,7 +23,7 @@ class DropOffSeeder extends Seeder
                 'date' => today(),
                 'phone' => $driver->phone,
                 // 'branch' => 'Branch ' . $i,
-                'branch' => 'Branch ' . $i,
+                'branch' => $branch->branch.','.$branch->province.','.$branch->country,
                 'toaddress1' => $user->address1,
                 'toaddress2' => $user->address2,
                 'topostcode' => $user->postcode,
@@ -32,7 +32,6 @@ class DropOffSeeder extends Seeder
                 'tocountry' => $user->country,
                 'driverId' => $driver->name,
                 'vehicleId' => $vehicle->platno,
-                'status' => 'completed',
                 'toname' => $user->name,
                 'tophone' => $user->phone,
                 'weight' => random_int(1, 99),

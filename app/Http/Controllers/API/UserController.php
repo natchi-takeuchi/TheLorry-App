@@ -102,6 +102,7 @@ class UserController extends Controller
             'email' => 'required|string|email|max:191|unique:users,email,' . $user->id,
             'phone' => 'required|string|max:15',
             'photo' => 'required',
+            'password' =>'required',
             'address1' => 'required|string|max:191',
             'address2' => 'required|string|max:191',
             'postcode' => 'required|string',

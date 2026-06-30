@@ -96,6 +96,7 @@
                                 <select v-model="form.btype" class="form-control" aria-label="Default select example"
                                     :class="{ 'is-invalid': form.errors.has('btype') }">
                                     <option selected>{{ form.btype }}</option>
+                                    <option value="HQ">Head Quarters</option>
                                     <option value="Warehouse">Warehouse</option>
                                     <option value="Office(Front-Desk)">Office(Front-Desk)</option>
                                     <option value="Office(Development)">Office(Development)</option>
